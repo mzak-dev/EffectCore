@@ -1,0 +1,9 @@
+/target
+/out
+/.vendor
+/.remember
+**/*.rs.bk
+rustc-ice-*.txt
+
+# Notes of tools on this computer.
+/raywright-mcp-output

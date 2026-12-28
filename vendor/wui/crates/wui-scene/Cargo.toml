@@ -1,0 +1,14 @@
+[package]
+name = "wui-scene"
+description = "Geometry, colors and the ordered paint list shared by the UI and the renderer."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+kurbo.workspace = true
+
+[lints]
+workspace = true

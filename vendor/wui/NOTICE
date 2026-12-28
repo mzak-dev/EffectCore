@@ -1,0 +1,12 @@
+WUI
+Copyright 2026 mzak-dev
+
+This product includes software derived from the Slug reference shaders,
+https://github.com/EricLengyel/Slug (Copyright 2017, by Eric Lengyel, MIT OR Apache-2.0),
+in crates/wui-render/src/shaders/slug.wgsl.
+
+Inter (crates/wui-text/assets/Inter.ttf)
+Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+Licensed under the SIL Open Font License, Version 1.1 (https://openfontlicense.org).
+
+The folder licenses has the texts of these licenses.

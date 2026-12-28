@@ -1,0 +1,26 @@
+{
+  "format": "effectcore",
+  "version": 1,
+  "timeline": { "frames": 120, "rate": 30, "loops": true },
+  "graph": {
+    "nodes": [
+      { "id": 0, "kind": "shape", "values": { "radius": 0.27, "flatness": 0.7, "position_y": 0.9 } },
+      { "id": 1, "kind": "noise", "values": { "amount": 0.14, "scale": 4.0, "speed": 1.4 } },
+      { "id": 2, "kind": "emitter", "values": { "fuel": 30, "heat": 1300, "smoke": 8, "lift": 1.0, "uneven": 0.5, "strength": 0.5 } },
+      { "id": 3, "kind": "combustion", "values": { "burn_rate": 5, "burn_heat": 2300, "soot_yield": 1.4, "expansion": 0.3, "oxygen_need": 0.8 } },
+      { "id": 4, "kind": "turbulence", "values": { "strength": 1.4, "scale": 2.2, "speed": 1.2 } },
+      { "id": 5, "kind": "simulation", "values": { "width": 3.6, "height": 4.2, "resolution": 1, "buoyancy": 0.35, "cooling": 1.3, "dissipation": 1.05, "vorticity": 0.5, "warmup": 4, "seam": 1 } },
+      { "id": 6, "kind": "light" },
+      { "id": 7, "kind": "render", "values": { "brightness": 0.05, "density": 4, "fire": 3 } }
+    ],
+    "links": [
+      { "from": 0, "to": 1, "input": 0 },
+      { "from": 1, "to": 2, "input": 0 },
+      { "from": 2, "to": 3, "input": 0 },
+      { "from": 3, "to": 5, "input": 0 },
+      { "from": 4, "to": 5, "input": 1 },
+      { "from": 5, "to": 7, "input": 0 },
+      { "from": 6, "to": 7, "input": 1 }
+    ]
+  }
+}
