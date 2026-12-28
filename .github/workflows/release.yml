@@ -1,0 +1,31 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: cargo build --release --locked
+      - name: Pack
+        run: |
+          mkdir -p EffectCore/licenses
+          cp -r target/release/effectcore.exe target/release/effectcore-engine.exe LICENSE NOTICE README.md docs effects EffectCore
+          cp vendor/wui/NOTICE EffectCore/licenses/WUI-NOTICE.txt
+          cp vendor/wui/licenses/* EffectCore/licenses
+          7z a EffectCore-windows.zip EffectCore
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v0.1.${{ github.run_number }}" EffectCore-windows.zip --target "$GITHUB_SHA" --generate-notes

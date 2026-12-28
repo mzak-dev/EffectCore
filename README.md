@@ -1,5 +1,7 @@
 # EffectCore
 
+[![Release](https://github.com/mzak-dev/EffectCore/actions/workflows/release.yml/badge.svg)](https://github.com/mzak-dev/EffectCore/actions/workflows/release.yml)
+
 Smoke, fire and explosions for games, simulated on the graphics card. Build an effect from nodes in a desktop editor, or
 let a coding agent such as Claude Code write it, and export it as a flipbook or a volume.
 
@@ -14,7 +16,11 @@ let a coding agent such as Claude Code write it, and export it as a flipbook or 
 
 ## Start
 
-It needs Windows, a graphics card with Vulkan, and [Rust](https://rustup.rs).
+It needs Windows and a graphics card with Vulkan. Download
+[EffectCore-windows.zip](https://github.com/mzak-dev/EffectCore/releases/latest/download/EffectCore-windows.zip), unpack
+it and start `effectcore.exe`.
+
+To build it yourself, install [Rust](https://rustup.rs) first.
 
 ```powershell
 cargo build --release
